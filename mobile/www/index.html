@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NOVA DRIFT" />
+  <title>NOVA DRIFT — Mobile Arcade Shooter</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-512.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD (shown while playing) -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-score">
+          <span class="hud-label">SCORE</span>
+          <strong id="scoreVal">0</strong>
+        </div>
+        <div class="hud-wave">
+          <span class="hud-label">WAVE</span>
+          <strong id="waveVal">1</strong>
+        </div>
+        <div class="hud-controls">
+          <button id="muteBtn" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+          <button id="pauseBtn" class="icon-btn" aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div class="hud-bars">
+        <div class="hp-hearts" id="hpBar">❤️❤️❤️</div>
+        <div class="combo-pill hidden" id="comboPill">x2 COMBO</div>
+      </div>
+
+      <div id="bossBarWrap" class="boss-bar-wrap hidden">
+        <div class="boss-label">⚠ DREADNOUGHT BOSS</div>
+        <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
+      </div>
+
+      <div class="hud-bottom">
+        <button id="novaBtn" class="nova-btn" disabled>
+          <span id="novaText">⚡ NOVA 0%</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <div id="menuOverlay" class="overlay">
+      <div class="panel">
+        <div class="badge">60FPS TOUCH ARCADE</div>
+        <h1 class="logo-title">NOVA<span>DRIFT</span></h1>
+        <p class="subtitle">Drag anywhere with one thumb to steer. Auto-fire plasma engaged. Survive escalating waves &amp; defeat the Dreadnought.</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span>BEST SCORE</span>
+            <strong id="menuBest">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>MAX WAVE</span>
+            <strong id="menuWave">1</strong>
+          </div>
+          <div class="stat-box">
+            <span>CREDITS</span>
+            <strong id="menuCoins">0</strong>
+          </div>
+        </div>
+
+        <div class="ship-picker">
+          <div class="picker-label">SELECT STARFIGHTER</div>
+          <div class="ships" id="shipList">
+            <button class="ship-card active" data-ship="viper">
+              <span class="ship-dot" style="background:#38bdf8"></span>
+              <strong>VIPER</strong>
+              <small>Balanced · Twin Ion</small>
+            </button>
+            <button class="ship-card" data-ship="phantom">
+              <span class="ship-dot" style="background:#f43f5e"></span>
+              <strong>PHANTOM</strong>
+              <small>Fast · Rapid Pulse</small>
+            </button>
+            <button class="ship-card" data-ship="titan">
+              <span class="ship-dot" style="background:#fbbf24"></span>
+              <strong>TITAN</strong>
+              <small>+1 Hull · Heavy</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="playBtn" class="primary-btn">LAUNCH MISSION</button>
+        <div class="hint">Touch &amp; drag on mobile · Arrow keys / WASD + Space on desktop</div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="panel compact">
+        <h2>MISSION PAUSED</h2>
+        <button id="resumeBtn" class="primary-btn">RESUME</button>
+        <button id="quitBtn" class="secondary-btn">RETURN TO HANGAR</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER OVERLAY -->
+    <div id="overOverlay" class="overlay hidden">
+      <div class="panel">
+        <div class="badge danger">HULL BREACHED</div>
+        <h2 class="over-title">MISSION OVER</h2>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span>SCORE</span>
+            <strong id="overScore">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>BEST</span>
+            <strong id="overBest">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>WAVE</span>
+            <strong id="overWave">1</strong>
+          </div>
+        </div>
+        <div id="newRecordBanner" class="record-banner hidden">🏆 NEW PERSONAL RECORD!</div>
+        <button id="retryBtn" class="primary-btn">PLAY AGAIN</button>
+        <button id="menuBtn" class="secondary-btn">CHANGE SHIP</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

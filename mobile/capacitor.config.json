@@ -1,0 +1,29 @@
+{
+  "appId": "com.manifest.novadrift",
+  "appName": "NOVA DRIFT",
+  "webDir": "www",
+  "backgroundColor": "#050814",
+  "android": {
+    "backgroundColor": "#050814",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "backgroundColor": "#050814",
+    "allowsLinkPreview": false,
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#050814",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#050814",
+      "overlaysWebView": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: iOS Build & Archive (NOVA DRIFT)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: "mobile/package-lock.json"
+
+      - name: Install dependencies & sync Capacitor iOS
+        working-directory: mobile
+        run: |
+          npm ci
+          npx cap sync ios
+
+      - name: Resolve Swift Packages & Build iOS Archive
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/NovaDrift.xcarchive" CODE_SIGNING_ALLOWED=NO archive
+
+      - name: Upload Archive Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaDrift-iOS-Archive
+          path: ${{ runner.temp }}/NovaDrift.xcarchive
